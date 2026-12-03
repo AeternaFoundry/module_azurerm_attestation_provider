@@ -28,6 +28,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.attestation_providers : (
+        can(regex("^[a-z\\d]{3,24}\\z", v.name))
+      )
+    ])
+    error_message = "must be between 3 and 24 characters in length and use numbers and lower-case letters only"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.attestation_providers : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -52,11 +60,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.attestation_providers : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.attestation_providers : (
         v.tags == null || (length(v.tags) <= 50)
       )
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 12 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 10 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
