@@ -12,6 +12,11 @@ Optional:
     - sgx_enclave_policy_base64
     - tags
     - tpm_policy_base64
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -24,6 +29,12 @@ EOT
     sgx_enclave_policy_base64       = optional(string)
     tags                            = optional(map(string))
     tpm_policy_base64               = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
